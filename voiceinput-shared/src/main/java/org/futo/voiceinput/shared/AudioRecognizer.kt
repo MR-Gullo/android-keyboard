@@ -572,7 +572,7 @@ class AudioRecognizer(
         lifecycleScope.launch {
             withContext(Dispatchers.Main) {
                 yield()
-                listener.finished(text)
+                listener.finished(text, floatArray)
             }
         }
     }

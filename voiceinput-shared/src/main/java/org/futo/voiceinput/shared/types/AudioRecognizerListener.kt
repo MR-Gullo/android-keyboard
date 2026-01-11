@@ -8,7 +8,7 @@ enum class MagnitudeState {
 
 interface AudioRecognizerListener {
     fun cancelled()
-    fun finished(result: String)
+    fun finished(result: String, audioSamples: FloatArray? = null)
     fun languageDetected(language: Language)
     fun partialResult(result: String)
     fun decodingStatus(status: InferenceState)

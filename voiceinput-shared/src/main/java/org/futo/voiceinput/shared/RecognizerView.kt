@@ -63,7 +63,7 @@ interface RecognizerViewListener {
 
     fun recordingStarted(device: MicrophoneDeviceState)
 
-    fun finished(result: String)
+    fun finished(result: String, audioSamples: FloatArray? = null)
 
     fun partialResult(result: String)
 
@@ -163,8 +163,8 @@ class RecognizerView(
             listener.cancelled()
         }
 
-        override fun finished(result: String) {
-            listener.finished(result)
+        override fun finished(result: String, audioSamples: FloatArray?) {
+            listener.finished(result, audioSamples)
         }
 
         override fun languageDetected(language: Language) {

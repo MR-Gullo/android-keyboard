@@ -38,6 +38,8 @@ import org.futo.inputmethod.latin.uix.PersistentActionState
 import org.futo.inputmethod.latin.uix.ResourceHelper
 import org.futo.inputmethod.latin.uix.USE_PERSONAL_DICT
 import org.futo.inputmethod.latin.uix.USE_VAD_AUTOSTOP
+import org.futo.inputmethod.latin.uix.TRANSCRIPT_LOGGING_ENABLED
+import org.futo.inputmethod.latin.uix.TranscriptLogger
 import org.futo.inputmethod.latin.uix.VERBOSE_PROGRESS
 import org.futo.inputmethod.latin.uix.getSetting
 import org.futo.inputmethod.latin.uix.setSetting
@@ -259,11 +261,23 @@ private class VoiceInputActionWindow(
         }
     }
 
-    override fun finished(result: String) {
+    override fun finished(result: String, audioSamples: FloatArray?) {
         wasFinished = true
 
         manager.getLifecycleScope().launch(Dispatchers.Main) {
             val sanitized = ModelOutputSanitizer.sanitize(result, inputTransaction.textContext)
+
+            // Log transcript and audio if enabled
+            if (context.getSetting(TRANSCRIPT_LOGGING_ENABLED)) {
+                TranscriptLogger.log(
+                    context = context,
+                    rawText = result,
+                    sanitizedText = sanitized,
+                    audioSamples = audioSamples,
+                    sampleRate = 16000
+                )
+            }
+
             inputTransaction.commit(sanitized)
             manager.announce(result)
             manager.closeActionWindow()

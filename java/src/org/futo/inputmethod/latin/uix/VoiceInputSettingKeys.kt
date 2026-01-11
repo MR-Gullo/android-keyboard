@@ -68,3 +68,8 @@ val USE_PERSONAL_DICT = SettingsKey(
     key = booleanPreferencesKey("use_personal_dict_voice_input"),
     default = true
 )
+
+val TRANSCRIPT_LOGGING_ENABLED = SettingsKey(
+    key = booleanPreferencesKey("transcript_logging_enabled"),
+    default = true  // On by default for personal build
+)
